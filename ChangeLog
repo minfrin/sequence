@@ -1,4 +1,9 @@
 
+Changes with v1.2.2
+
+  *) Fix the empty list when --print and --ignore are used
+     together. [Ilia Gradina]
+
 Changes with v1.2.1
 
   *) Make sure the debug messages accurately reflect exit

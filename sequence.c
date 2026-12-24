@@ -393,7 +393,8 @@ int main (int argc, char **argv)
 
                 struct stat buf;
 
-                if (fstatat(dfd, names[i], &buf, 0)) {
+                /* closedir() has closed dfd, and we are in the directory */
+                if (fstatat(AT_FDCWD, names[i], &buf, 0)) {
                     continue;
                 }
 
@@ -401,7 +402,7 @@ int main (int argc, char **argv)
                     continue;
                 }
 
-                if (faccessat(dfd, names[i], X_OK, AT_EACCESS)) {
+                if (faccessat(AT_FDCWD, names[i], X_OK, AT_EACCESS)) {
                     continue;
                 }
 
